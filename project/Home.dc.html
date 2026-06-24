@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f3ede1; color: #33312a; font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: #c8a35c; color: #fff; }
+    image-slot { display: block; width: 100%; height: 100%; }
+  </style>
+</helmet>
+
+<div id="top" style="background:#f3ede1; color:#33312a; overflow-x:hidden;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="position:sticky; top:0; z-index:50; background:rgba(243,237,225,0.92); backdrop-filter:blur(8px); border-bottom:1px solid #e0d7c4;">
+    <div style="max-width:1240px; margin:0 auto; padding:18px 40px; display:flex; align-items:center; justify-content:space-between; gap:32px;">
+      <a href="#top" style="display:flex; align-items:center;"><img src="wildlife-logo.svg" alt="The Wildlife of the Bull Island" style="height:22px; width:auto; display:block;"></a>
+      <nav style="display:flex; align-items:center; gap:34px;">
+        <a href="#top" style="font-size:14px; font-weight:500; letter-spacing:0.04em; color:#4a4639;">Home</a>
+        <a href="#about-book" style="font-size:14px; font-weight:500; letter-spacing:0.04em; color:#4a4639;">About the Book</a>
+        <a href="#author" style="font-size:14px; font-weight:500; letter-spacing:0.04em; color:#4a4639;">About the Author</a>
+        <a href="#contact" style="font-size:14px; font-weight:500; letter-spacing:0.04em; color:#4a4639;">Contact</a>
+        <a href="Buy the Book.dc.html" style="display:inline-flex; align-items:center; background:#b8893f; color:#fff; font-size:14px; font-weight:600; letter-spacing:0.04em; padding:11px 22px; border-radius:999px;" style-hover="background:#a3792f;">Buy now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section data-screen-label="Hero" style="display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1fr); min-height:640px;">
+    <!-- left: cover on green -->
+    <div style="background:#2c4631; display:flex; align-items:center; justify-content:center; padding:64px 40px; position:relative;">
+      <div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 30% 20%, rgba(95,122,85,0.45), transparent 60%);"></div>
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="hero-cover" fit="contain" placeholder="Drop book cover" style="position:relative; width:480px; height:480px; max-width:100%;" hint-size="480px,480px"></x-import>
+    </div>
+    <!-- right: copy on sand -->
+    <div style="display:flex; flex-direction:column; justify-content:center; padding:72px 72px 72px 64px; max-width:680px;">
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:24px;">
+        <span style="width:28px; height:1px; background:#b8893f;"></span>
+        <span style="font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#b8893f;">Fifth Revised Edition</span>
+      </div>
+      <h1 style="font-family:'Spectral',serif; font-weight:600; font-size:62px; line-height:1.02; letter-spacing:-0.02em; color:#2c4631; margin:0 0 18px;">The Wildlife of<br>the Bull Island</h1>
+      <p style="font-family:'Spectral',serif; font-style:italic; font-size:21px; color:#6b675c; margin:0 0 28px;">by Proinsias Mac an Bheatha</p>
+      <p style="font-size:18px; line-height:1.6; color:#494538; margin:0 0 38px; max-width:520px;">A field study of Dublin Bay’s remarkable island — over 250 species of birds, flora, invertebrates and mammals, each with photographs to help you find and name them. Newly revised and available now.</p>
+      <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+        <a href="Buy the Book.dc.html" style="display:inline-flex; align-items:center; gap:12px; background:#b8893f; color:#fff; font-size:16px; font-weight:600; letter-spacing:0.02em; padding:16px 30px; border-radius:999px; box-shadow:0 12px 24px -10px rgba(184,137,63,0.7);" style-hover="background:#a3792f;">Buy the book</a>
+        <a href="#about-book" style="display:inline-flex; align-items:center; font-size:15px; font-weight:600; letter-spacing:0.02em; color:#2c4631; border-bottom:2px solid #2c4631; padding-bottom:3px;">About the book</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT THE BOOK ============ -->
+  <section id="about-book" data-screen-label="About the Book" style="padding:104px 40px; background:#faf6ee;">
+    <div style="max-width:1140px; margin:0 auto;">
+      <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:72px; align-items:start;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:22px;">
+            <span style="width:28px; height:1px; background:#b8893f;"></span>
+            <span style="font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#b8893f;">About the Book</span>
+          </div>
+          <h2 style="font-family:'Spectral',serif; font-weight:600; font-size:42px; line-height:1.1; letter-spacing:-0.015em; color:#2c4631; margin:0 0 28px;">A complete portrait of the island, page by page</h2>
+          <p style="font-size:17px; line-height:1.72; color:#494538; margin:0 0 20px;">Across 268 pages, the book covers almost 250 species of wildlife — birds, flora, invertebrates and mammals found on the island — with clear information and photographs to help with identification.</p>
+          <p style="font-size:17px; line-height:1.72; color:#494538; margin:0 0 20px;">It also traces the history and development of the island from its origins to the present day, along with the threats it may face in the future. You’ll find the island’s summer flowers, the insects that feed on them, and the bird species — including migrating birds such as the Brent Goose, which spends the winter on the island.</p>
+          <p style="font-size:17px; line-height:1.72; color:#494538; margin:0;">The publication has been supported by Dublin City Council and the Dublin Bay UNESCO Biosphere Project.</p>
+        </div>
+        <!-- details card -->
+        <aside style="background:#2c4631; color:#eee6d6; border-radius:8px; padding:36px 34px; align-self:start;">
+          <h3 style="font-family:'Spectral',serif; font-weight:600; font-size:22px; color:#fff; margin:0 0 26px;">Book details</h3>
+          <dl style="margin:0; display:grid; grid-template-columns:1fr auto; gap:0;">
+            <dt style="padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); font-size:15px; color:#cdd6c4;">Pages</dt>
+            <dd style="padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); margin:0; font-size:15px; font-weight:600; color:#fff; text-align:right;">268</dd>
+            <dt style="padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); font-size:15px; color:#cdd6c4;">Species</dt>
+            <dd style="padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); margin:0; font-size:15px; font-weight:600; color:#fff; text-align:right;">~250</dd>
+            <dt style="padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); font-size:15px; color:#cdd6c4;">Print edition</dt>
+            <dd style="padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); margin:0; font-size:15px; font-weight:600; color:#fff; text-align:right;">€22.00 + €5 delivery</dd>
+            <dt style="padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); font-size:15px; color:#cdd6c4;">Digital ebook</dt>
+            <dd style="padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); margin:0; font-size:15px; font-weight:600; color:#fff; text-align:right;">€10.00</dd>
+          </dl>
+          <a href="Buy the Book.dc.html" style="display:flex; align-items:center; justify-content:center; margin-top:28px; background:#c8a35c; color:#2c2410; font-size:15px; font-weight:600; letter-spacing:0.02em; padding:15px; border-radius:999px;" style-hover="background:#d4b16e;">Buy the book</a>
+        </aside>
+      </div>
+
+      <!-- three locations -->
+      <div style="margin-top:80px;">
+        <p style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#8a8266; margin:0 0 24px;">Three places, three chapters</p>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px;">
+          <div style="background:#f3ede1; border:1px solid #e3d9c5; border-radius:8px; padding:30px 28px;">
+            <span style="font-family:'Spectral',serif; font-size:15px; font-style:italic; color:#b8893f;">01</span>
+            <h4 style="font-family:'Spectral',serif; font-weight:600; font-size:24px; color:#2c4631; margin:8px 0 12px;">The Sea Estuary</h4>
+            <p style="font-size:15px; line-height:1.6; color:#5c584b; margin:0;">Tidal flats and channels where wintering waders and the Brent Goose feed.</p>
+          </div>
+          <div style="background:#f3ede1; border:1px solid #e3d9c5; border-radius:8px; padding:30px 28px;">
+            <span style="font-family:'Spectral',serif; font-size:15px; font-style:italic; color:#b8893f;">02</span>
+            <h4 style="font-family:'Spectral',serif; font-weight:600; font-size:24px; color:#2c4631; margin:8px 0 12px;">The Grassy Dunes</h4>
+            <p style="font-size:15px; line-height:1.6; color:#5c584b; margin:0;">Summer flowers and the insects that feed on them across the shifting dune system.</p>
+          </div>
+          <div style="background:#f3ede1; border:1px solid #e3d9c5; border-radius:8px; padding:30px 28px;">
+            <span style="font-family:'Spectral',serif; font-size:15px; font-style:italic; color:#b8893f;">03</span>
+            <h4 style="font-family:'Spectral',serif; font-weight:600; font-size:24px; color:#2c4631; margin:8px 0 12px;">The Beach</h4>
+            <p style="font-size:15px; line-height:1.6; color:#5c584b; margin:0;">The open strand along Dublin Bay and the life that gathers at the water’s edge.</p>
+          </div>
+        </div>
+        <p style="font-size:14px; line-height:1.6; color:#8a8266; margin:26px 0 0;">A Gaelic booklet, <em style="font-family:'Spectral',serif;">Fiadhúlra Oileáin an Bhulla</em>, by Proinsias Mac an Bheatha and Seán Ó Coileáin, is also available through An Ceathrú Póilí.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" data-screen-label="Gallery" style="padding:104px 40px; background:#2c4631; color:#eee6d6;">
+    <div style="max-width:1140px; margin:0 auto;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:44px; flex-wrap:wrap;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:20px;">
+            <span style="width:28px; height:1px; background:#c8a35c;"></span>
+            <span style="font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#c8a35c;">Gallery</span>
+          </div>
+          <h2 style="font-family:'Spectral',serif; font-weight:600; font-size:42px; line-height:1.08; letter-spacing:-0.015em; color:#fff; margin:0;">Birds of the Bull Island</h2>
+        </div>
+        <p style="font-size:16px; line-height:1.6; color:#bcc6b4; max-width:380px; margin:0;">A selection of the species photographed for the book — from wintering geese to dune-edge residents.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px;">
+        <figure style="margin:0;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-1" shape="rounded" radius="6" placeholder="Brent Goose" style="width:100%; height:340px;" hint-size="100%,340px"></x-import>
+          <figcaption style="font-family:'Spectral',serif; font-style:italic; font-size:15px; color:#bcc6b4; margin-top:12px;">Brent Goose</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-2" shape="rounded" radius="6" placeholder="Oystercatcher" style="width:100%; height:340px;" hint-size="100%,340px"></x-import>
+          <figcaption style="font-family:'Spectral',serif; font-style:italic; font-size:15px; color:#bcc6b4; margin-top:12px;">Oystercatcher</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-3" shape="rounded" radius="6" placeholder="Little Egret" style="width:100%; height:340px;" hint-size="100%,340px"></x-import>
+          <figcaption style="font-family:'Spectral',serif; font-style:italic; font-size:15px; color:#bcc6b4; margin-top:12px;">Little Egret</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-4" shape="rounded" radius="6" placeholder="Skylark" style="width:100%; height:340px;" hint-size="100%,340px"></x-import>
+          <figcaption style="font-family:'Spectral',serif; font-style:italic; font-size:15px; color:#bcc6b4; margin-top:12px;">Skylark</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT THE AUTHOR ============ -->
+  <section id="author" data-screen-label="About the Author" style="padding:104px 40px; background:#f3ede1;">
+    <div style="max-width:1080px; margin:0 auto; display:grid; grid-template-columns:0.8fr 1.2fr; gap:64px; align-items:center;">
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="author-photo" shape="rounded" radius="8" placeholder="Drop author photo" style="width:100%; height:500px;" hint-size="100%,500px"></x-import>
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:22px;">
+          <span style="width:28px; height:1px; background:#b8893f;"></span>
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#b8893f;">About the Author</span>
+        </div>
+        <h2 style="font-family:'Spectral',serif; font-weight:600; font-size:40px; line-height:1.1; letter-spacing:-0.015em; color:#2c4631; margin:0 0 24px;">Proinsias Mac an Bheatha</h2>
+        <p style="font-size:17px; line-height:1.74; color:#494538; margin:0 0 20px;">Proinsias Mac an Bheatha has spent years walking, watching and photographing the Bull Island, and is the author of <em style="font-family:'Spectral',serif;">The Wildlife of the Bull Island</em>, now in its fifth revised edition with more than thirty newly added photographs.</p>
+        <p style="font-size:17px; line-height:1.74; color:#494538; margin:0;">He is also co-author, with Seán Ó Coileáin, of the Gaelic companion booklet <em style="font-family:'Spectral',serif;">Fiadhúlra Oileáin an Bhulla</em>, sharing the island’s natural history with readers in both languages.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER / CONTACT ============ -->
+  <footer id="contact" data-screen-label="Footer" style="background:#23362a; color:#cdd6c4; padding:80px 40px 40px;">
+    <div style="max-width:1140px; margin:0 auto;">
+      <div style="display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:48px; padding-bottom:56px; border-bottom:1px solid rgba(255,255,255,0.12);">
+        <div>
+          <p style="font-family:'Spectral',serif; font-weight:600; font-size:22px; color:#fff; margin:0 0 14px; line-height:1.2;">The Wildlife of the Bull Island</p>
+          <p style="font-size:15px; line-height:1.7; color:#aeb8a4; margin:0; max-width:340px;">A field study of Dublin Bay’s North Bull Island, supported by Dublin City Council and the Dublin Bay UNESCO Biosphere Project.</p>
+        </div>
+        <div>
+          <p style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#8a967d; margin:0 0 18px;">Explore</p>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;">
+            <li><a href="#about-book" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">About the Book</a></li>
+            <li><a href="#gallery" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">Gallery</a></li>
+            <li><a href="#author" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">About the Author</a></li>
+            <li><a href="Buy the Book.dc.html" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">Buy the Book</a></li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#8a967d; margin:0 0 18px;">Contact</p>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;">
+            <li><a href="mailto:info@wildlifeofthebullisland.ie" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">info@wildlifeofthebullisland.ie</a></li>
+            <li><a href="https://wildlifeofthebullisland.ie" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">wildlifeofthebullisland.ie</a></li>
+            <li style="font-size:15px; color:#aeb8a4;">Dublin, Ireland</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; padding-top:28px; gap:20px; flex-wrap:wrap;">
+        <p style="font-size:13px; color:#8a967d; margin:0;">© 2026 The Wildlife of the Bull Island. All rights reserved.</p>
+        <p style="font-size:13px; color:#8a967d; margin:0;">by Proinsias Mac an Bheatha</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script></script>
+</body>
+</html>

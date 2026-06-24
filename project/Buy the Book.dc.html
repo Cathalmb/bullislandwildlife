@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f3ede1; color: #33312a; font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: #c8a35c; color: #fff; }
+    image-slot { display: block; width: 100%; height: 100%; }
+  </style>
+</helmet>
+
+<div id="top" style="background:#f3ede1; color:#33312a; overflow-x:hidden; min-height:100vh; display:flex; flex-direction:column;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="position:sticky; top:0; z-index:50; background:rgba(243,237,225,0.92); backdrop-filter:blur(8px); border-bottom:1px solid #e0d7c4;">
+    <div style="max-width:1240px; margin:0 auto; padding:18px 40px; display:flex; align-items:center; justify-content:space-between; gap:32px;">
+      <a href="Home.dc.html#top" style="display:flex; align-items:center;"><img src="wildlife-logo.svg" alt="The Wildlife of the Bull Island" style="height:22px; width:auto; display:block;"></a>
+      <nav style="display:flex; align-items:center; gap:34px;">
+        <a href="Home.dc.html#top" style="font-size:14px; font-weight:500; letter-spacing:0.04em; color:#4a4639;">Home</a>
+        <a href="Home.dc.html#about-book" style="font-size:14px; font-weight:500; letter-spacing:0.04em; color:#4a4639;">About the Book</a>
+        <a href="Home.dc.html#author" style="font-size:14px; font-weight:500; letter-spacing:0.04em; color:#4a4639;">About the Author</a>
+        <a href="Home.dc.html#contact" style="font-size:14px; font-weight:500; letter-spacing:0.04em; color:#4a4639;">Contact</a>
+        <a href="#top" style="display:inline-flex; align-items:center; background:#b8893f; color:#fff; font-size:14px; font-weight:600; letter-spacing:0.04em; padding:11px 22px; border-radius:999px;" style-hover="background:#a3792f;">Buy now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- breadcrumb -->
+  <div style="max-width:1140px; margin:0 auto; width:100%; padding:24px 40px 0;">
+    <p style="font-size:13px; letter-spacing:0.04em; color:#8a8266; margin:0;"><a href="Home.dc.html#top" style="color:#8a8266;" style-hover="color:#2c4631;">Home</a> &nbsp;/&nbsp; <span style="color:#2c4631;">The Wildlife of the Bull Island</span></p>
+  </div>
+
+  <!-- ============ PRODUCT ============ -->
+  <section data-screen-label="Product" style="max-width:1140px; margin:0 auto; width:100%; padding:48px 40px 96px; display:grid; grid-template-columns:0.9fr 1.1fr; gap:72px; align-items:start; flex:1;">
+
+    <!-- cover -->
+    <div style="background:#2c4631; border-radius:10px; padding:56px 48px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; position:sticky; top:104px;">
+      <div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 30% 20%, rgba(95,122,85,0.45), transparent 60%);"></div>
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="product-cover" shape="rounded" radius="4" placeholder="Drop book cover" style="position:relative; width:300px; height:435px; box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);" hint-size="300px,435px"></x-import>
+    </div>
+
+    <!-- details -->
+    <div>
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:18px;">
+        <span style="width:28px; height:1px; background:#b8893f;"></span>
+        <span style="font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#b8893f;">Fifth Revised Edition</span>
+      </div>
+      <h1 style="font-family:'Spectral',serif; font-weight:600; font-size:46px; line-height:1.06; letter-spacing:-0.02em; color:#2c4631; margin:0 0 12px;">The Wildlife of the Bull Island</h1>
+      <p style="font-family:'Spectral',serif; font-style:italic; font-size:19px; color:#6b675c; margin:0 0 28px;">by Proinsias Mac an Bheatha</p>
+
+      <p style="font-size:17px; line-height:1.72; color:#494538; margin:0 0 16px;">This publication examines the island from its origins to the present day and highlights its importance for migrating bird species, including the Brent Goose.</p>
+      <p style="font-size:17px; line-height:1.72; color:#494538; margin:0 0 36px;">It helps readers locate species with clear information, photographs, and the best times of year to observe them &mdash; over 250 species across 268 pages, with more than thirty newly added photographs in this edition.</p>
+
+      <!-- editions (selectable) -->
+      <p style="font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#8a8266; margin:0 0 14px;">Choose your edition</p>
+      <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:28px;">
+        <!-- print -->
+        <button type="button" onClick="{{ selectPrint }}" style="{{ printOptStyle }}">
+          <sc-if value="{{ printChecked }}" hint-placeholder-val="{{ true }}">
+            <span style="flex-shrink:0; width:20px; height:20px; border-radius:50%; border:6px solid #2c4631; background:#fff;"></span>
+          </sc-if>
+          <sc-if value="{{ ebookChecked }}" hint-placeholder-val="{{ false }}">
+            <span style="flex-shrink:0; width:20px; height:20px; border-radius:50%; border:2px solid #c4b89c; background:#fff;"></span>
+          </sc-if>
+          <span style="flex:1;">
+            <span style="display:block; font-size:17px; font-weight:600; color:#2c4631;">Print Edition</span>
+            <span style="display:block; font-size:14px; color:#6b675c; margin-top:3px;">268-page paperback &middot; ships within Ireland</span>
+          </span>
+          <span style="text-align:right;">
+            <span style="display:block; font-family:'Spectral',serif; font-size:26px; font-weight:600; color:#2c4631;">&euro;22.00</span>
+            <span style="display:block; font-size:13px; color:#8a8266;">+ &euro;5 delivery</span>
+          </span>
+        </button>
+        <!-- ebook -->
+        <button type="button" onClick="{{ selectEbook }}" style="{{ ebookOptStyle }}">
+          <sc-if value="{{ ebookChecked }}" hint-placeholder-val="{{ false }}">
+            <span style="flex-shrink:0; width:20px; height:20px; border-radius:50%; border:6px solid #2c4631; background:#fff;"></span>
+          </sc-if>
+          <sc-if value="{{ printChecked }}" hint-placeholder-val="{{ true }}">
+            <span style="flex-shrink:0; width:20px; height:20px; border-radius:50%; border:2px solid #c4b89c; background:#fff;"></span>
+          </sc-if>
+          <span style="flex:1;">
+            <span style="display:block; font-size:17px; font-weight:600; color:#2c4631;">Digital Ebook Edition</span>
+            <span style="display:block; font-size:14px; color:#6b675c; margin-top:3px;">Read on mobile phones &middot; instant download</span>
+          </span>
+          <span style="text-align:right;">
+            <span style="display:block; font-family:'Spectral',serif; font-size:26px; font-weight:600; color:#2c4631;">&euro;10.00</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- single Buy Now -->
+      <div style="max-width:420px;">
+        <a href="{{ buyUrl }}" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:12px; background:#b8893f; color:#fff; font-size:17px; font-weight:600; letter-spacing:0.02em; padding:18px; border-radius:999px; box-shadow:0 12px 24px -10px rgba(184,137,63,0.7);" style-hover="background:#a3792f;">{{ buyLabel }}</a>
+      </div>
+      <p style="font-size:13px; color:#8a8266; margin:16px 0 0;">Print total includes &euro;5 delivery. Supported by Dublin City Council and the Dublin Bay UNESCO Biosphere Project.</p>
+
+      <!-- details list -->
+      <div style="margin-top:44px; border-top:1px solid #e0d7c4; padding-top:32px;">
+        <h3 style="font-family:'Spectral',serif; font-weight:600; font-size:21px; color:#2c4631; margin:0 0 18px;">In this book</h3>
+        <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px 32px;">
+          <li style="display:flex; gap:12px; font-size:15px; color:#494538; line-height:1.5;"><span style="color:#b8893f; font-weight:600;">&mdash;</span>Nearly 250 species identified</li>
+          <li style="display:flex; gap:12px; font-size:15px; color:#494538; line-height:1.5;"><span style="color:#b8893f; font-weight:600;">&mdash;</span>Birds, flora, invertebrates &amp; mammals</li>
+          <li style="display:flex; gap:12px; font-size:15px; color:#494538; line-height:1.5;"><span style="color:#b8893f; font-weight:600;">&mdash;</span>Chapters on estuary, dunes &amp; beach</li>
+          <li style="display:flex; gap:12px; font-size:15px; color:#494538; line-height:1.5;"><span style="color:#b8893f; font-weight:600;">&mdash;</span>History &amp; future threats to the island</li>
+          <li style="display:flex; gap:12px; font-size:15px; color:#494538; line-height:1.5;"><span style="color:#b8893f; font-weight:600;">&mdash;</span>Best times of year to observe</li>
+          <li style="display:flex; gap:12px; font-size:15px; color:#494538; line-height:1.5;"><span style="color:#b8893f; font-weight:600;">&mdash;</span>30+ new photographs this edition</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER / CONTACT ============ -->
+  <footer id="contact" data-screen-label="Footer" style="background:#23362a; color:#cdd6c4; padding:80px 40px 40px;">
+    <div style="max-width:1140px; margin:0 auto;">
+      <div style="display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:48px; padding-bottom:56px; border-bottom:1px solid rgba(255,255,255,0.12);">
+        <div>
+          <p style="font-family:'Spectral',serif; font-weight:600; font-size:22px; color:#fff; margin:0 0 14px; line-height:1.2;">The Wildlife of the Bull Island</p>
+          <p style="font-size:15px; line-height:1.7; color:#aeb8a4; margin:0; max-width:340px;">A field study of Dublin Bay&rsquo;s North Bull Island, supported by Dublin City Council and the Dublin Bay UNESCO Biosphere Project.</p>
+        </div>
+        <div>
+          <p style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#8a967d; margin:0 0 18px;">Explore</p>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;">
+            <li><a href="Home.dc.html#about-book" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">About the Book</a></li>
+            <li><a href="Home.dc.html#gallery" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">Gallery</a></li>
+            <li><a href="Home.dc.html#author" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">About the Author</a></li>
+            <li><a href="#top" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">Buy the Book</a></li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#8a967d; margin:0 0 18px;">Contact</p>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;">
+            <li><a href="mailto:info@wildlifeofthebullisland.ie" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">info@wildlifeofthebullisland.ie</a></li>
+            <li><a href="https://wildlifeofthebullisland.ie" style="font-size:15px; color:#cdd6c4;" style-hover="color:#fff;">wildlifeofthebullisland.ie</a></li>
+            <li style="font-size:15px; color:#aeb8a4;">Dublin, Ireland</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; padding-top:28px; gap:20px; flex-wrap:wrap;">
+        <p style="font-size:13px; color:#8a967d; margin:0;">&copy; 2026 The Wildlife of the Bull Island. All rights reserved.</p>
+        <p style="font-size:13px; color:#8a967d; margin:0;">by Proinsias Mac an Bheatha</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;printUrl&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://buy.stripe.com/6oE9CwcpR1Q03U48ww&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;ebookUrl&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://buy.stripe.com/28o4ic0H93Y8cqAbIJ&quot;, &quot;tsType&quot;: &quot;string&quot; }
+}">class Component extends DCLogic {
+  state = { edition: 'print' };
+  selectEdition(ed) { this.setState({ edition: ed }); }
+  renderVals() {
+    const printUrl = this.props.printUrl ?? 'https://buy.stripe.com/6oE9CwcpR1Q03U48ww';
+    const ebookUrl = this.props.ebookUrl ?? 'https://buy.stripe.com/28o4ic0H93Y8cqAbIJ';
+    const ed = this.state.edition;
+    const base = 'display:flex; align-items:center; gap:18px; width:100%; text-align:left; cursor:pointer; background:#faf6ee; border-radius:10px; padding:20px 24px; font-family:inherit;';
+    const sel = ' border:2px solid #2c4631; box-shadow:0 0 0 3px rgba(44,70,49,0.12);';
+    const unsel = ' border:1px solid #d8cdb6;';
+    return {
+      selectPrint: () => this.selectEdition('print'),
+      selectEbook: () => this.selectEdition('ebook'),
+      printOptStyle: base + (ed === 'print' ? sel : unsel),
+      ebookOptStyle: base + (ed === 'ebook' ? sel : unsel),
+      printChecked: ed === 'print',
+      ebookChecked: ed === 'ebook',
+      buyUrl: ed === 'ebook' ? ebookUrl : printUrl,
+      buyLabel: ed === 'ebook' ? 'Buy the ebook \u2014 \u20ac10.00' : 'Buy the print book \u2014 \u20ac27.00'
+    };
+  }
+}</script>
+</body>
+</html>
