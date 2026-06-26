@@ -1,0 +1,31 @@
+  <!-- ============ HEADER ============ -->
+  <header class="sticky top-0 z-50 bg-sand/[0.92] backdrop-blur border-b border-sand-border">
+    <div class="max-w-[1240px] mx-auto px-6 md:px-10 py-[18px] flex items-center justify-between gap-8">
+      <a href="{{ home_href }}" class="flex items-center shrink-0">
+        <img src="images/wildlife-logo.svg" alt="The Wildlife of the Bull Island" class="h-[22px] w-auto block">
+      </a>
+      <!-- desktop nav -->
+      <nav class="hidden md:flex items-center gap-[34px]">
+        <a href="{{ home_href }}" class="text-sm font-medium tracking-[0.04em] text-[#4a4639]">Home</a>
+        <a href="{{ section_prefix }}#about-book" class="text-sm font-medium tracking-[0.04em] text-[#4a4639]">About the Book</a>
+        <a href="{{ section_prefix }}#author" class="text-sm font-medium tracking-[0.04em] text-[#4a4639]">About the Author</a>
+        <a href="{{ section_prefix }}#contact" class="text-sm font-medium tracking-[0.04em] text-[#4a4639]">Contact</a>
+        <a href="{{ buy_target }}" class="inline-flex items-center bg-ochre text-white text-sm font-semibold tracking-[0.04em] px-[22px] py-[11px] rounded-full transition-colors hover:bg-ochre-dark">Buy now</a>
+      </nav>
+      <!-- mobile nav -->
+      <div class="flex items-center gap-3 md:hidden">
+        <a href="{{ buy_target }}" class="inline-flex items-center bg-ochre text-white text-sm font-semibold tracking-[0.04em] px-4 py-[10px] rounded-full transition-colors hover:bg-ochre-dark">Buy now</a>
+        <details class="relative">
+          <summary aria-label="Open menu" class="cursor-pointer p-2 -mr-2 text-forest">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </summary>
+          <div class="absolute right-0 top-full mt-2 w-56 bg-sand border border-sand-border rounded-lg shadow-lg p-5 flex flex-col gap-4">
+            <a href="{{ home_href }}" class="text-sm font-medium tracking-[0.04em] text-[#4a4639]">Home</a>
+            <a href="{{ section_prefix }}#about-book" class="text-sm font-medium tracking-[0.04em] text-[#4a4639]">About the Book</a>
+            <a href="{{ section_prefix }}#author" class="text-sm font-medium tracking-[0.04em] text-[#4a4639]">About the Author</a>
+            <a href="{{ section_prefix }}#contact" class="text-sm font-medium tracking-[0.04em] text-[#4a4639]">Contact</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>

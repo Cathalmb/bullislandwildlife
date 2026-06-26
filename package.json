@@ -1,0 +1,15 @@
+{
+  "name": "wildlife-of-the-bull-island",
+  "private": true,
+  "scripts": {
+    "build:html": "eleventy",
+    "watch:html": "eleventy --watch",
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch",
+    "build": "npm run build:html && npm run build:css"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6",
+    "tailwindcss": "^3.4.17"
+  }
+}
