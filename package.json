@@ -4,8 +4,8 @@
   "scripts": {
     "build:html": "eleventy",
     "watch:html": "eleventy --watch",
-    "build:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --minify",
-    "watch:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch",
+    "build:css": "tailwindcss -i ./src/input.css -o ./_site/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./_site/css/styles.css --watch",
     "build": "npm run build:html && npm run build:css"
   },
   "devDependencies": {
